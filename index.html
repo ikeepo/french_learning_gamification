@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>French Room Game</title>
+<style>
+  canvas { border: 1px solid #333; }
+  body { text-align:center; font-family: Arial; }
+</style>
+</head>
+<body>
+
+<h3>French Learning Room Game</h3>
+<canvas id="game" width="600" height="400"></canvas>
+
+<br>
+
+<button onclick="learn('food_vocab')">Learn Food Vocabulary</button>
+<button onclick="learn('basic_verbs')">Learn Basic Verbs</button>
+<button onclick="tryUnlock()">Try Unlock Kitchen</button>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+// 玩家
+let player = { x: 50, y: 50, size: 20 };
+
+// 技能系统
+let skills = [];
+
+// 房间状态
+let kitchenUnlocked = false;
+
+// 移动控制
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowUp") player.y -= 10;
+  if (e.key === "ArrowDown") player.y += 10;
+  if (e.key === "ArrowLeft") player.x -= 10;
+  if (e.key === "ArrowRight") player.x += 10;
+});
+
+// 学习技能
+function learn(skill) {
+  if (!skills.includes(skill)) {
+    skills.push(skill);
+    alert("Learned: " + skill);
+  }
+}
+
+// 解锁逻辑
+function tryUnlock() {
+  if (skills.includes("food_vocab") && skills.includes("basic_verbs")) {
+    kitchenUnlocked = true;
+    alert("Kitchen Unlocked!");
+  } else {
+    alert("Not enough skills yet");
+  }
+}
+
+// 绘制
+function draw() {
+  ctx.clearRect(0, 0, 600, 400);
+
+  // 卧室
+  ctx.fillStyle = "#eee";
+  ctx.fillRect(0, 0, 600, 400);
+
+  // 厨房（锁/解锁）
+  ctx.fillStyle = kitchenUnlocked ? "orange" : "gray";
+  ctx.fillRect(400, 100, 150, 200);
+  ctx.fillStyle = "#000";
+  ctx.fillText("Kitchen", 450, 200);
+
+  // 玩家
+  ctx.fillStyle = "blue";
+  ctx.fillRect(player.x, player.y, player.size, player.size);
+
+  // 技能显示
+  ctx.fillStyle = "#000";
+  ctx.fillText("Skills: " + skills.join(", "), 10, 20);
+
+  requestAnimationFrame(draw);
+}
+
+draw();
+</script>
+
+</body>
+</html>
